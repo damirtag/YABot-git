@@ -578,13 +578,11 @@ async def soundload(message: types.Message, bot: Bot, link: str):
                     reply_markup=CLOSE_BUTTON,
                 )
 
-            caption = f"{track.caption}\n<i>via @yerzhanakh_bot</i>"
-
             try:
                 await bot.send_chat_action(chat_id, "upload_voice")
                 sended_to_user = await message.reply_audio(
                     audio=types.FSInputFile(saved_track),
-                    caption=caption,
+                    caption=track.caption,
                     duration=int(track.duration),
                     performer=track.artists,
                     title=track.title,

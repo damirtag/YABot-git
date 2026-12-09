@@ -300,7 +300,7 @@ async def download_yandex_track(callback_query: types.CallbackQuery, bot: Bot):
             else:
                 await msg.edit_text(text=f"<b>⬆️ Uploading:</b> <code>{artist_title}</code>")
             ym.insert_metadata(track)
-            caption = f"{track.caption if hasattr(track, 'caption') else artist_title}\n<i>via @yerzhanakh_bot</i>"
+            caption = f"{track.caption if hasattr(track, 'caption') else artist_title}"
 
             user_track = await bot.send_audio(
                 chat_id=msg.chat.id,
@@ -382,7 +382,7 @@ async def download_soundcl_track(callback_query: types.CallbackQuery, bot: Bot):
             raise FileNotFoundError("Failed to download track")
 
         await msg.edit_text(f"<b>⬆️ Uploading:</b> <code>{artist_title}</code>")
-        caption = f"{track.caption}\n<i>via @yerzhanakh_bot</i>"
+        caption = f"{track.caption if hasattr(track, 'caption') else artist_title}"
 
         user_track = await bot.send_audio(
             chat_id=msg.chat.id,
